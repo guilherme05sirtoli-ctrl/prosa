@@ -152,14 +152,15 @@ async function pintaBaixa() {
 async function baixar(x) {
   if (baixaL) return; baixaL = x; baixaEm = 0; pintaBaixa(); let trava; try { trava = await navigator.wakeLock?.request('screen'); } catch {}
   try {
-    guardaVozes(x);
+    const vozesProntas = guardaVozes(x);
     await Ouvido.baixa(x, (a, b) => { baixaEm = a / b; const i = $('[data-barra]'), q = $('[data-quanto]'); if (i) i.style.transform = `scaleX(${a / b})`; if (q) q.textContent = `${MB(a)} de ${MB(b)}. Deixe esta tela aberta.`; });
+    await vozesProntas;
     avisa(`Pronto! O ${NOME[x]} já funciona sem internet.`);
   } catch (e) { if (e.name !== 'AbortError') avisa(e.name === 'QuotaExceededError' ? 'Não há espaço livre no aparelho para guardar o modelo.' : 'A internet caiu no meio. Toque em Continuar: o que já baixou fica guardado.'); }
   baixaL = null; trava?.release?.().catch(() => {}); pintaBaixa();
 }
 const chavesVoz = l => [...AMIGOS[l].map(q => pacoteDe(l, q)), ...new Set(D[l].cenas.map(c => pacoteDe(l, c.quem))), l + '-dicas'];
-async function guardaVozes(l) { if (!navigator.serviceWorker) return; for (const k of chavesVoz(l)) await fetch(`audio/${k}.bin`).then(r => r.arrayBuffer()).catch(() => {}); }
+async function guardaVozes(l) { if (!navigator.serviceWorker) return; for (const k of chavesVoz(l)) for (let i = 0; i < 4; i++) { const ok = await fetch(`audio/${k}.bin`).then(async r => { await r.arrayBuffer(); return r.ok; }).catch(() => false); if (ok) break; await espera(1500 * (i + 1)); } }
 
 // ---------- ouvir você ----------
 const ERRO = { negado: 'O microfone está bloqueado. Libere nas configurações do navegador, ou escreva.', semmic: 'Não achei um microfone neste aparelho. Dá para escrever.', rede: 'Sem internet, o reconhecimento do navegador não funciona. Baixe o idioma em Ajustes, ou escreva.', servico: 'O ditado está desligado neste aparelho. Baixe o idioma em Ajustes, ou escreva.', memoria: 'O modelo não coube na memória deste aparelho. Você pode escrever.', motor: 'O reconhecimento parou. Toque no microfone para tentar de novo.', sem: '' };
