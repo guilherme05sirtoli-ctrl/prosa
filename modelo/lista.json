@@ -1,0 +1,138 @@
+{
+ "es": [
+  {
+   "n": "motor",
+   "h": "aaf3e000",
+   "p": [
+    [
+     "modelo/motor.0.bin",
+     16553660
+    ]
+   ]
+  },
+  {
+   "n": "encoder",
+   "h": "73673e45",
+   "p": [
+    [
+     "modelo/es/encoder.0.bin",
+     25165824
+    ],
+    [
+     "modelo/es/encoder.1.bin",
+     25165824
+    ],
+    [
+     "modelo/es/encoder.2.bin",
+     25165824
+    ],
+    [
+     "modelo/es/encoder.3.bin",
+     25165824
+    ],
+    [
+     "modelo/es/encoder.4.bin",
+     25165824
+    ],
+    [
+     "modelo/es/encoder.5.bin",
+     25165824
+    ],
+    [
+     "modelo/es/encoder.6.bin",
+     3883158
+    ]
+   ]
+  },
+  {
+   "n": "decoder",
+   "h": "a4df99e2",
+   "p": [
+    [
+     "modelo/es/decoder.0.bin",
+     617488
+    ]
+   ]
+  },
+  {
+   "n": "joiner",
+   "h": "05d63864",
+   "p": [
+    [
+     "modelo/es/joiner.0.bin",
+     336817
+    ]
+   ]
+  },
+  {
+   "n": "tokens",
+   "h": "3ed98212",
+   "p": [
+    [
+     "modelo/es/tokens.0.bin",
+     6385
+    ]
+   ]
+  }
+ ],
+ "en": [
+  {
+   "n": "motor",
+   "h": "aaf3e000",
+   "p": [
+    [
+     "modelo/motor.0.bin",
+     16553660
+    ]
+   ]
+  },
+  {
+   "n": "encoder",
+   "h": "d3c3546c",
+   "p": [
+    [
+     "modelo/en/encoder.0.bin",
+     25165824
+    ],
+    [
+     "modelo/en/encoder.1.bin",
+     25165824
+    ],
+    [
+     "modelo/en/encoder.2.bin",
+     19760951
+    ]
+   ]
+  },
+  {
+   "n": "decoder",
+   "h": "c16c2ef0",
+   "p": [
+    [
+     "modelo/en/decoder.0.bin",
+     617488
+    ]
+   ]
+  },
+  {
+   "n": "joiner",
+   "h": "abb06f7c",
+   "p": [
+    [
+     "modelo/en/joiner.0.bin",
+     336817
+    ]
+   ]
+  },
+  {
+   "n": "tokens",
+   "h": "f8cf0c0d",
+   "p": [
+    [
+     "modelo/en/tokens.0.bin",
+     6310
+    ]
+   ]
+  }
+ ]
+}

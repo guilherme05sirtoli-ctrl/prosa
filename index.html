@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Prosa · conversar em espanhol e inglês</title>
+<meta name="claude:search" content="Prosa, app de conversação em espanhol e inglês para brasileiros. A pessoa escolhe com quem falar ou uma situação, como cafeteria, imigração ou entrevista, responde em voz alta ou escrevendo, e recebe correção em português. Tela amarela ou rosa com personagens ilustrados. Também: treino de speaking, conversation practice, language tutor.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Converse em voz alta em espanhol e inglês, com correção em português, mesmo sem internet.">
+<meta name="theme-color" content="#2a1610">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prosa">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="stylesheet" href="fontes.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-l="es">
+<header><div class="in">
+ <div class="langs" role="group" aria-label="Idioma"><button id="l-es" data-a="idioma" data-l="es">Espanhol</button><button id="l-en" data-a="idioma" data-l="en">Inglês</button></div>
+ <nav aria-label="Partes do app"><button data-a="aba" data-v="conversar">Conversar</button><button data-a="aba" data-v="treinar">Treinar</button><button data-a="aba" data-v="progresso">Progresso</button><button data-a="aba" data-v="ajustes">Ajustes</button></nav>
+ <div class="stats" id="stats"></div>
+</div></header>
+<main id="main"></main>
+<div id="papo" role="dialog" aria-modal="true" aria-label="Conversa" hidden></div>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="arquivo" accept=".json,application/json" hidden>
+<script src="fala-es.js" defer></script>
+<script src="fala-en.js" defer></script>
+<script src="cerebro.js" defer></script>
+<script src="gente.js" defer></script>
+<script src="ouvido.js" defer></script>
+<script src="app.js" defer></script>
+<script src="online.js" defer></script>
+</body>
+</html>
